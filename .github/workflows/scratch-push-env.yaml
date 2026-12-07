@@ -1,0 +1,15 @@
+name: Scratch push env probe
+on:
+  push:
+    branches: ['gh-readonly-queue/**']
+permissions:
+  contents: read
+jobs:
+  probe:
+    environment: e2e
+    runs-on: ubuntu-24.04
+    steps:
+      - env:
+          ORG: ${{ secrets.UP_E2E_ORG }}
+        run: |
+          if [ -n "$ORG" ]; then echo "UP_E2E_ORG non-empty: true"; else echo "UP_E2E_ORG non-empty: false"; fi
